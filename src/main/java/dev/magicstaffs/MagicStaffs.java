@@ -205,7 +205,5 @@ else if (stack.isOf(APPRENTICE_STAFF)) {
             newX, newY + 1, newZ,
             25, 0.4, 0.7, 0.4, 0.2
         );
-    }
+    }       
 }
-        
-        
