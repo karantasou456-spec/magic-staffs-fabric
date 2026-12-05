@@ -58,8 +58,8 @@ public class MagicStaffs implements ModInitializer {
                     return ActionResult.PASS;
                 }
 
-                if (!world.isClient) {
-                    activate(player, world, stack, entity.getPos());
+                if (!world.isClient()) {
+                    activate(player, world, stack, entity.getEntityPos());
                 }
 
                 return ActionResult.SUCCESS;
@@ -74,7 +74,7 @@ public class MagicStaffs implements ModInitializer {
                     return ActionResult.PASS;
                 }
 
-                if (!world.isClient) {
+                if (!world.isClient()) { {
                     Vec3d target = Vec3d.ofCenter(pos);
                     activate(player, world, stack, target);
                 }
