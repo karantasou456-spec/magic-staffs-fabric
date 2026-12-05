@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "magic_staffs",
+  "version": "${version}",
+  "name": "Magic Staffs",
+  "description": "Four elemental staffs for Minecraft Java Edition.",
+  "authors": ["Magic Staffs"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.magicstaffs.MagicStaffs"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
