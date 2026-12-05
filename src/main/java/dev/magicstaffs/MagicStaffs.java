@@ -207,3 +207,6 @@ else if (stack.isOf(APPRENTICE_STAFF)) {
         );
     }       
 }
+    } // закрывает блок посоха ученика
+    } // закрывает метод activate
+} // закрывает класс MagicStaffs
