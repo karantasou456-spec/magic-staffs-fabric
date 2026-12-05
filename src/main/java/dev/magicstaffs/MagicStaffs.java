@@ -158,38 +158,54 @@ public class MagicStaffs implements ModInitializer {
                 SoundCategory.PLAYERS, 1.0F, 1.0F
             );
         }
+else if (stack.isOf(APPRENTICE_STAFF)) {
+    // Посох ученика: телепортация до 8 блоков по направлению взгляда
+    Vec3d look = player.getRotationVec(1.0F);
 
-        else if (stack.isOf(APPRENTICE_STAFF)) {
-            // Посох ученика: короткая телепортация вперёд
-            Vec3d look = player.getRotationVec(1.0F);
+    double newX = player.getX();
+    double newY = player.getY();
+    double newZ = player.getZ();
 
-            double newX = player.getX() + look.x * 3.0;
-            double newY = player.getY();
-            double newZ = player.getZ() + look.z * 3.0;
+    boolean found = false;
 
-            BlockPos destination = BlockPos.ofFloored(
-                newX, newY, newZ
-            );
+    // Если впереди стена, ищем ближайшее свободное место
+    for (int distance = 8; distance >= 1; distance--) {
+        double testX = player.getX() + look.x * distance;
+        double testY = player.getY() + look.y * distance;
+        double testZ = player.getZ() + look.z * distance;
 
-            if (world.getBlockState(destination).isAir()
-                && world.getBlockState(destination.up()).isAir()) {
+        BlockPos destination = BlockPos.ofFloored(
+            testX, testY, testZ
+        );
 
-                serverWorld.spawnParticles(
-                    ParticleTypes.PORTAL,
-                    player.getX(), player.getY() + 1,
-                    player.getZ(),
-                    25, 0.4, 0.7, 0.4, 0.2
-                );
+        if (world.getBlockState(destination).isAir()
+            && world.getBlockState(destination.up()).isAir()
+            && !world.getBlockState(destination.down()).isAir()) {
 
-                player.requestTeleport(newX, newY, newZ);
-
-                serverWorld.spawnParticles(
-                    ParticleTypes.PORTAL,
-                    newX, newY + 1, newZ,
-                    25, 0.4, 0.7, 0.4, 0.2
-                );
-            }
+            newX = testX;
+            newY = testY;
+            newZ = testZ;
+            found = true;
+            break;
         }
     }
+
+    if (found) {
+        serverWorld.spawnParticles(
+            ParticleTypes.PORTAL,
+            player.getX(), player.getY() + 1,
+            player.getZ(),
+            25, 0.4, 0.7, 0.4, 0.2
+        );
+
+        player.requestTeleport(newX, newY, newZ);
+
+        serverWorld.spawnParticles(
+            ParticleTypes.PORTAL,
+            newX, newY + 1, newZ,
+            25, 0.4, 0.7, 0.4, 0.2
+        );
     }
-                
+}
+        
+        
