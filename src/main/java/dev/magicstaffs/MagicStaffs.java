@@ -159,34 +159,38 @@ public class MagicStaffs implements ModInitializer {
             );
         }
 else if (stack.isOf(APPRENTICE_STAFF)) {
-    // Посох ученика: телепортация до 8 блоков по направлению взгляда
+    // Телепортация до 8 блоков вперёд по горизонтали
     Vec3d look = player.getRotationVec(1.0F);
+    Vec3d horizontal = new Vec3d(look.x, 0, look.z).normalize();
 
-    double newX = player.getX();
-    double newY = player.getY();
-    double newZ = player.getZ();
-
-    boolean found = false;
-
-    // Если впереди стена, ищем ближайшее свободное место
     for (int distance = 8; distance >= 1; distance--) {
-        double testX = player.getX() + look.x * distance;
-        double testY = player.getY() + look.y * distance;
-        double testZ = player.getZ() + look.z * distance;
+        double testX = player.getX() + horizontal.x * distance;
+        double testY = player.getY();
+        double testZ = player.getZ() + horizontal.z * distance;
 
-        BlockPos destination = BlockPos.ofFloored(
-            testX, testY, testZ
-        );
+        BlockPos pos = BlockPos.ofFloored(testX, testY, testZ);
 
-        if (world.getBlockState(destination).isAir()
-            && world.getBlockState(destination.up()).isAir()
-            && !world.getBlockState(destination.down()).isAir()) {
+        if (world.getBlockState(pos).isAir()
+            && world.getBlockState(pos.up()).isAir()
+            && !world.getBlockState(pos.down()).isAir()) {
 
-            newX = testX;
-            newY = testY;
-            newZ = testZ;
-            found = true;
+            serverWorld.spawnParticles(
+                ParticleTypes.PORTAL,
+                player.getX(), player.getY() + 1, player.getZ(),
+                25, 0.4, 0.7, 0.4, 0.2
+            );
+
+            player.requestTeleport(testX, testY, testZ);
+
+            serverWorld.spawnParticles(
+                ParticleTypes.PORTAL,
+                testX, testY + 1, testZ,
+                25, 0.4, 0.7, 0.4, 0.2
+            );
             break;
+        }
+    }
+}
         }
     }
 
