@@ -194,22 +194,4 @@ else if (stack.isOf(APPRENTICE_STAFF)) {
         }
     }
 
-    if (found) {
-        serverWorld.spawnParticles(
-            ParticleTypes.PORTAL,
-            player.getX(), player.getY() + 1,
-            player.getZ(),
-            25, 0.4, 0.7, 0.4, 0.2
-        );
-
-        player.requestTeleport(newX, newY, newZ);
-
-        serverWorld.spawnParticles(
-            ParticleTypes.PORTAL,
-            newX, newY + 1, newZ,
-            25, 0.4, 0.7, 0.4, 0.2
-        );
-    }       
-    } // закрывает блок посоха ученика
-    } // закрывает метод activate
-} // закрывает класс MagicStaffs
+    
